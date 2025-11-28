@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Галерея изображений{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/gallery.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/gallery.js') }}"></script>
+{% endblock %}
+
+{% block body %}
+    <div class="gallery-container">
+        <h1 class="gallery-title">Галерея</h1>
+        
+        <div class="gallery">
+            {% for image in images %}
+                <div class="gallery-item" data-id="{{ image.id }}">
+                    {% if loop.index0 is even %}
+                        <img src="{{ image.urlPath }}" alt="Интернет изображение {{ image.id }}">
+                        <div class="image-source web">🌐 Интернет картинка (ID: {{ image.id }})</div>
+                    {% else %}
+                        <img src="{{ image.filePath }}" alt="Локальное изображение {{ image.id }}">
+                        <div class="image-source local">📁 Локальная картинка (ID: {{ image.id }})</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
